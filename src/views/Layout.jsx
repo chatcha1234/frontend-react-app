@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { useEffect, useState } from "react";
 import axios from "axios";
+
 export function Layout() {
   const apiBase = import.meta.env.VITE_API_URL;
 
@@ -29,8 +30,6 @@ export function Layout() {
 
     checkAuth();
   }, [apiBase]);
-
-
 
   const login = async ({ email, password }) => {
     setAuthError(null);
