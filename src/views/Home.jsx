@@ -62,47 +62,6 @@ export default function Home() {
         <h1>Generation Thailand</h1>
         <h1>React Assessment</h1>
       </section>
-      <section>
-        <div>Ask AI about users:</div>
-        {authLoading ? (
-          <div> Checking login....</div>
-        ) : user ? (
-          <form onSubmit={askAi}>
-            <input
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              placeholder="e.g. Who are admins"
-            />
-            <button type="submit" disabled={askLoading}>
-              {askLoading ? "Asking..." : "Ask"}
-            </button>
-
-          </form>
-        ) : (
-          <div>Please login to use AI feature </div>
-        )}
-        {askError ? <div>{askError}</div> : null}
-
-        {askResult ? (
-          <div>
-            <div>Answer</div>
-            <div>{askResult.answer || "(no answer)"}</div>
-
-            <div>Sources</div>
-            {Array.isArray(askResult.sources) && askResult.sources.length ? (
-              <ul>
-                {askResult.sources.map((s) => (
-                  <li key={s._id}>
-                    {s.username} ({s.role}) - {s.email}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div>No sources found.</div>
-            )}
-          </div>
-        ) : null}
-      </section>
       <section className="flex justify-center gap-x-3 font-bold">
         <button
           onClick={() => setView("user")}
@@ -120,20 +79,24 @@ export default function Home() {
       <section className="w-full flex justify-center">
         <div className="w-full max-w-3xl bg-white border rounded-2xl p-5">
           <div className="font-bold text-lg">Ask AI about users</div>
+          <div className="text-sm text-gray-600 mt-1">Ask questions like “Who are the admins?” and we'll cite matching users.</div>
           {authLoading ? (
             <div className="text-sm mt-2">Checking login…</div>
           ) : user ? (
-            <form onSubmit={askAi} className="mt-3 flex gap-x-2">
+            <form onSubmit={askAi} className="mt-3 flex flex-col sm:flex-row gap-2">
               <input
+                type="text"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder='e.g. "Who are the admins?"'
-                className="flex-1 border rounded px-3 py-2"
+                aria-label="Ask AI about users"
+                disabled={askLoading}
+                className="flex-1 border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:bg-gray-50"
               />
               <button
                 type="submit"
                 disabled={askLoading}
-                className="bg-sky-500 hover:bg-sky-600 disabled:bg-sky-300 text-white px-4 py-2 rounded"
+                className="bg-sky-500 hover:bg-sky-600 disabled:bg-sky-300 text-white px-4 py-2 rounded disabled:cursor-not-allowed"
               >
                 {askLoading ? "Asking…" : "Ask"}
               </button>
@@ -151,7 +114,7 @@ export default function Home() {
           ) : null}
 
           {askResult ? (
-            <div className="mt-3 text-sm">
+            <div className="mt-3 text-sm border rounded-lg p-3 bg-gray-50">
               <div className="font-bold">Answer</div>
               <div className="mt-1 whitespace-pre-wrap">
                 {askResult.answer || "(no answer)"}
