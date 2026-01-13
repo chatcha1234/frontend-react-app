@@ -36,8 +36,14 @@ export function AdminTable({ users, setUsers, fetchUsers, API }) {
         role: "",
         password: "",
       });
+      alert("User created successfully!");
     } catch (error) {
       console.error("Error creating user:", error);
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        "Failed to create user";
+      alert(`Error: ${message}`);
     }
   };
 

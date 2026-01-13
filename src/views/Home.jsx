@@ -16,7 +16,7 @@ export default function Home() {
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get(apiBase);
+      const res = await axios.get(`${apiBase}/users`);
       setUsers(res.data.data);
     } catch {
       alert("Failed to fetch users");
@@ -39,7 +39,7 @@ export default function Home() {
 
     try {
       const response = await axios.post(
-        `${apiBase}/auth/ai/ask`,
+        `${apiBase}/users/auth/ai/ask`,
         { question: q, topK: 5 },
         { withCredentials: true }
       );
@@ -79,11 +79,17 @@ export default function Home() {
       <section className="w-full flex justify-center">
         <div className="w-full max-w-3xl bg-white border rounded-2xl p-5">
           <div className="font-bold text-lg">Ask AI about users</div>
-          <div className="text-sm text-gray-600 mt-1">Ask questions like “Who are the admins?” and we'll cite matching users.</div>
+          <div className="text-sm text-gray-600 mt-1">
+            Ask questions like “Who are the admins?” and we'll cite matching
+            users.
+          </div>
           {authLoading ? (
             <div className="text-sm mt-2">Checking login…</div>
           ) : user ? (
-            <form onSubmit={askAi} className="mt-3 flex flex-col sm:flex-row gap-2">
+            <form
+              onSubmit={askAi}
+              className="mt-3 flex flex-col sm:flex-row gap-2"
+            >
               <input
                 type="text"
                 value={question}
@@ -150,7 +156,7 @@ export default function Home() {
                 users={users}
                 setUsers={setUsers}
                 fetchUsers={fetchUsers}
-                API={apiBase}
+                API={`${apiBase}/users`}
               />
             ) : (
               <div>Please login to access Admin Section</div>
